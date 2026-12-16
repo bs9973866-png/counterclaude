@@ -45,7 +45,7 @@ var _joy_knob := Vector2.ZERO
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
 
 func _process(_delta: float) -> void:
@@ -73,8 +73,16 @@ func release_all() -> void:
 	score_changed.emit(false)
 
 
+## Размер области: если Control ещё не растянут, берём размер экрана.
+func _vs() -> Vector2:
+	var s := size
+	if s.x < 10.0 or s.y < 10.0:
+		s = get_viewport_rect().size
+	return s
+
+
 func _btn_pos(n: String) -> Vector2:
-	return Settings.layout_pos(n) * size
+	return Settings.layout_pos(n) * _vs()
 
 
 func _btn_radius(n: String) -> float:
@@ -141,7 +149,7 @@ func _press(idx: int, pos: Vector2) -> void:
 	elif b != "":
 		_touches[idx] = b
 		_btn_down(b)
-	elif pos.x > size.x * 0.3:
+	elif pos.x > _vs().x * 0.3:
 		_touches[idx] = "look"
 
 
@@ -162,7 +170,7 @@ func _drag(idx: int, pos: Vector2, rel: Vector2) -> void:
 		return
 	var role: String = _touches[idx]
 	if edit_mode:
-		var np := Vector2(clampf(pos.x / size.x, 0.03, 0.97), clampf(pos.y / size.y, 0.05, 0.95))
+		var np := Vector2(clampf(pos.x / _vs().x, 0.03, 0.97), clampf(pos.y / _vs().y, 0.05, 0.95))
 		Settings.layout[role] = np
 		return
 	if role == "joystick":
