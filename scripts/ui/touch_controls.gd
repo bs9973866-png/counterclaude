@@ -31,6 +31,7 @@ var use_held := false
 var crouch_on := false
 var buy_visible := false
 var use_visible := false
+var scope_visible := false
 var use_text := "ДЕЙСТВИЕ"
 var scope_text := "ПРИЦЕЛ"
 var active_slot := 1
@@ -88,6 +89,14 @@ func _is_visible_btn(n: String) -> bool:
 			return buy_visible
 		"use":
 			return use_visible
+		"scope":
+			return scope_visible
+		"slot0":
+			return held_slots[0]
+		"slot1":
+			return held_slots[1]
+		"slot2":
+			return held_slots[2]
 	return true
 
 

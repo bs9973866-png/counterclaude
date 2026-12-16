@@ -306,10 +306,10 @@ func _open_play_popup() -> void:
 	v.add_child(maps)
 	var m1 := UI.accent_button("DUNE\nпрототип · доступна", UI.ACCENT, Vector2(260, 86), 22)
 	maps.add_child(m1)
-	var m2 := UI.button("DUST-2\nскоро", Vector2(260, 86), 22)
+	var m2 := UI.button("OASIS\nскоро", Vector2(260, 86), 22)
 	m2.disabled = true
 	maps.add_child(m2)
-	var m3 := UI.button("MIRAGE\nскоро", Vector2(260, 86), 22)
+	var m3 := UI.button("HARBOR\nскоро", Vector2(260, 86), 22)
 	m3.disabled = true
 	maps.add_child(m3)
 

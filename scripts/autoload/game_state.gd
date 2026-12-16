@@ -36,10 +36,34 @@ func _process(_delta: float) -> void:
 		_fps.text = "%d FPS" % Engine.get_frames_per_second()
 
 
+## Формат экрана (4:3 / 16:9 / 16:10 / 4:3 растянутый) применяется только в матче.
+func apply_aspect(in_match: bool) -> void:
+	var w := get_tree().root
+	w.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	var mode := Settings.aspect_mode if in_match else "native"
+	match mode:
+		"16:9":
+			w.content_scale_size = Vector2i(1280, 720)
+			w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		"16:10":
+			w.content_scale_size = Vector2i(1280, 800)
+			w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		"4:3":
+			w.content_scale_size = Vector2i(1024, 768)
+			w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		"4:3s":
+			w.content_scale_size = Vector2i(1024, 768)
+			w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+		_:
+			w.content_scale_size = Vector2i(1280, 720)
+			w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+
+
 func change_scene(path: String) -> void:
 	if _changing:
 		return
 	_changing = true
+	apply_aspect(path.contains("match"))
 	_fade.mouse_filter = Control.MOUSE_FILTER_STOP
 	var tw := create_tween()
 	tw.tween_property(_fade, "color:a", 1.0, 0.25)
